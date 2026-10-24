@@ -18,7 +18,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin-700-normal.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=3">
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 </head>
 <body class="has-mbar">
 <a class="skip" href="#main">Skip to content</a>
@@ -400,8 +400,8 @@
 </footer>
 
 <!-- Free guide popup.
-     To connect Mailchimp: paste your embedded form's action URL into data-mailchimp-action,
-     and the hidden anti-bot field name (starts with "b_") into data-mailchimp-honeypot. See README. -->
+     To connect Brevo: paste your Brevo subscription form's action URL
+     (https://….sibforms.com/serve/…) into data-brevo-action. See README. -->
 <div class="modal" id="guide" hidden>
   <div class="modal-bg" data-close-guide></div>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -411,7 +411,7 @@
       <h2 id="guide-title">Which EU grant fits your project?</h2>
       <p>A short guide to Horizon Europe, the EIC Accelerator, Eurostars and cascade calls: who each one funds, how proposals are scored, and the mistakes that sink first applications.</p>
     </div>
-    <form id="guide-form" method="post" target="mc-frame" data-mailchimp-action="" data-mailchimp-honeypot="">
+    <form id="guide-form" method="post" target="signup-frame" data-brevo-action="https://17da9832.sibforms.com/serve/MUIFAFwrBHkIYDW_JFGtDBrKTsMSRWhfdIdIwUmAB8i4CPcJRA6e3hDgsgWKBroH1ckjmPK1NKN3CPQ0QH6z6JEOv7otXCauneyLfDyqVN38XeZOp26uaeHLQT0wszkWdEB1lbUF3srSeKsaGLlcA4pGOyl18lxTdDnWayd1hQfoHf2ck4BS2AfmkBPpWXZj81FF173XN80-m-vpRw==">
       <div class="field">
         <label for="guide-email">Work email</label>
         <input id="guide-email" name="EMAIL" type="email" autocomplete="email" required placeholder="name@company.eu">
@@ -428,7 +428,7 @@
         <button type="button" class="btn btn-line" data-close-guide>Back to the site</button>
       </div>
     </div>
-    <iframe name="mc-frame" title="Newsletter signup" hidden tabindex="-1"></iframe>
+    <iframe name="signup-frame" title="Newsletter signup" hidden tabindex="-1"></iframe>
   </div>
 </div>
 

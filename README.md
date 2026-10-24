@@ -34,21 +34,19 @@ assets/fonts/         Hanken Grotesk, self-hosted (nothing loads from Google)
 
 > **Domain and email warning.** If jovanconsult.com is registered somewhere other than Hostinger, point it to Hostinger, but **copy your Google Workspace MX records first**. Otherwise jovan@jovanconsult.com stops receiving email.
 
-## Connect the free-guide popup to Mailchimp
+## Connect the free-guide popup to Brevo
 
 Until this is done, the popup shows a thank-you message but **does not send anything**.
 
-1. In Mailchimp, go to **Audience → Signup forms → Embedded form** and copy the generated code.
-2. In that code, find:
-   - the form's `action="https://….list-manage.com/subscribe/post?u=…&id=…"` URL;
-   - the hidden input whose name starts with `b_`, for example `b_1a2b3c_4d5e6f`.
-3. In `index.html`, find `id="guide-form"` and fill in:
+1. In Brevo, go to **Contacts → Lists** and create a list called `Website — free guide`.
+2. Go to **Contacts → Forms → Create a subscription form**. Keep only the **Email** field, pick the list above, and choose **simple confirmation** (single opt-in). Save.
+3. On the form's **Share** step, open **Embed → HTML code** and copy the form's `action="https://….sibforms.com/serve/…"` URL.
+4. In `index.html`, find `id="guide-form"` and paste it:
    ```html
-   data-mailchimp-action="PASTE THE ACTION URL HERE"
-   data-mailchimp-honeypot="PASTE THE b_… NAME HERE"
+   data-brevo-action="PASTE THE ACTION URL HERE"
    ```
-4. In Mailchimp, create a **welcome email automation** for new subscribers, attach or link the guide PDF, and turn it on.
-5. Push to GitHub. Test the popup with your own email address.
+5. In Brevo, go to **Automations → Create → Welcome message**: trigger "Contact added to list" → `Website — free guide`, then send an email with the guide link or PDF. Turn it on.
+6. Push to GitHub. Test the popup with your own email address: you should appear in the list and receive the guide within a minute.
 
 ## Making changes
 

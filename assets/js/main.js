@@ -228,21 +228,25 @@
   });
 
   if (form) {
-    var action = form.dataset.mailchimpAction;
-    var honeypot = form.dataset.mailchimpHoneypot;
+    // Brevo subscription form endpoint (https://….sibforms.com/serve/…). Empty = not connected yet.
+    var action = form.dataset.brevoAction;
+    var addHidden = function (name, value, honeypot) {
+      var el = document.createElement('input');
+      el.type = honeypot ? 'text' : 'hidden'; el.name = name; el.value = value;
+      if (honeypot) { el.tabIndex = -1; el.className = 'hp'; el.autocomplete = 'off'; el.setAttribute('aria-hidden', 'true'); }
+      form.appendChild(el);
+    };
     if (action) {
       form.action = action;
-      if (honeypot) {
-        var hp = document.createElement('input');
-        hp.type = 'text'; hp.name = honeypot; hp.tabIndex = -1; hp.value = ''; hp.className = 'hp';
-        hp.setAttribute('aria-hidden', 'true'); hp.autocomplete = 'off';
-        form.appendChild(hp);
-      }
+      form.enctype = 'multipart/form-data';
+      addHidden('email_address_check', '', true); // Brevo's anti-bot field: must stay empty
+      addHidden('locale', 'en');
+      addHidden('html_type', 'simple');
     }
     form.addEventListener('submit', function (e) {
       if (!action) {
         e.preventDefault();
-        if (window.console) console.warn('Guide form: Mailchimp is not connected yet. See README.');
+        if (window.console) console.warn('Guide form: Brevo is not connected yet. See README.');
       }
       emailOut.textContent = emailIn.value.trim();
       setTimeout(function () {
