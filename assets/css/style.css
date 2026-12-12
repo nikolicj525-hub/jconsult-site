@@ -205,6 +205,10 @@ h1,h2,h3{text-wrap:balance}
 .spot a{align-self:flex-start;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:4px}
 .spot-figure{flex:0 1 220px}
 .spot-figure small{display:block;margin-top:6px;color:var(--soft);font-size:15px}
+.spots{display:flex;flex-direction:column;gap:20px}
+.spot-facts{flex:0 1 240px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin:0}
+.spot-facts dt{font-size:36px;font-weight:700;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.spot-facts dd{margin:4px 0 0;color:var(--soft);font-size:15px}
 
 /* ---------- Testimonials ---------- */
 .voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
